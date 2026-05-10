@@ -1,0 +1,144 @@
+.floorplan-view {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-bottom: 2rem;
+  animation: slideUp 0.4s ease-out;
+}
+
+.instruction-text {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  padding: 0 1rem 1rem;
+}
+
+.canvas-container {
+  flex: 1;
+  margin: 0 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px dashed rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius-lg);
+  position: relative;
+  overflow: hidden;
+  /* Disable touch action for smooth drawing on mobile */
+  touch-action: none;
+}
+
+.drawing-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+/* Bagua Grid Overlay */
+.bagua-grid {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  z-index: 20;
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
+  animation: gridFadeIn 0.5s ease-out;
+}
+
+@keyframes gridFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.bagua-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0.5rem;
+}
+
+.bagua-cell span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  pointer-events: none;
+}
+
+.bagua-cell:hover {
+  filter: brightness(1.2);
+}
+
+.bagua-cell.selected {
+  border: 2px solid #fff;
+  z-index: 21;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255,255,255,0.5);
+}
+
+/* Zone Details */
+.zone-details-card {
+  margin: 1rem;
+  animation: slideUp 0.3s ease-out;
+  position: relative;
+  z-index: 30;
+}
+
+.zone-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  color: var(--color-primary);
+}
+
+.close-details {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  margin-top: auto;
+}
+
+.tool-btn {
+  flex: 1;
+}
+
+/* Deko Tipps */
+.zone-info-text {
+  margin-bottom: 1rem;
+}
+
+.deko-tipp {
+  background: rgba(201, 168, 76, 0.1);
+  border-left: 3px solid var(--color-primary);
+  padding: 0.8rem;
+  border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+  margin-top: 0.5rem;
+}
+
+.deko-tipp h4 {
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.deko-tipp p {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  margin: 0;
+}
